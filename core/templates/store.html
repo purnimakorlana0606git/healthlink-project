@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Medicine Store | SAM HEALTH SURE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Tailwind CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========= GENERAL STYLES ========= */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top left, #e0f7fa, #ffffff, #f1f8e9);
+      min-height: 100vh;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+
+    /* ========= TITLE GLOW ========= */
+    .title-glow {
+       background: linear-gradient(90deg, #3b82f6, #6366f1, #3b82f6); 
+      color: #4f46e5;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 5s linear infinite;
+      font-weight: 800;
+      font-size: 2.75rem;
+      text-align: center;
+    }
+
+    @keyframes shineText {
+      0% { background-position: 0% }
+      100% { background-position: 200% }
+    }
+
+    /* ========= SEARCH BAR ========= */
+    .search-bar {
+      max-width: 700px;
+      margin: 2rem auto 3rem;
+    }
+
+    /* ========= CARD STYLING ========= */
+    .glass-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: all 0.4s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 30px 60px rgba(59, 130, 246, 0.3);
+    }
+
+    /* ========= CARD ANIMATED ICON ========= */
+    .card-image {
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      animation: floatIcon 3s ease-in-out infinite;
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* ========= GLOW BUTTON ========= */
+    .glow-btn {
+      background: linear-gradient(to right, #4f46e5, #06b6d4);
+      color: white;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 20px rgba(6, 182, 212, 0.4);
+      transition: all 0.3s ease-in-out;
+      text-align: center;
+    }
+
+    .glow-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 6px 25px rgba(6, 182, 212, 0.6);
+    }
+
+    /* ========= GRID ENTRY ANIMATION ========= */
+    .grid {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ========= BACKGROUND PARTICLE GRID ========= */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: radial-gradient(circle, rgba(59,130,246,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -1;
+      animation: moveBG 60s linear infinite;
+      opacity: 0.2;
+    }
+
+    @keyframes moveBG {
+      0% { background-position: 0 0; }
+      100% { background-position: 100px 100px; }
+    }
+
+    /* ========= SCROLLBAR STYLES ========= */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: rgba(59, 130, 246, 0.3);
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <h1 class="title-glow"> VitaNex - Medicine Store</h1>
+
+<form
+  method="get"
+  action=""
+  class="search-bar"
+  style="display:flex; align-items:center; gap:15px;width: 90%;"
+>
+
+ 
+  <div class="flex items-center bg-white rounded-full shadow-md overflow-hidden px-0.01 py-2 border border-blue-100 focus-within:ring-2 ring-blue-200"
+  style="width: 100%; max-width: 900px;">
+
+    <input
+      type="text"
+      id="searchInput"
+      name="q"
+      placeholder="Search medicines..."
+      value="{{ request.GET.q }}"
+      class="flex-grow outline-none px-3 py-2 text-sm text-gray-700 bg-transparent"
+      style="width: 80%;height: 10%;"
+    />
+
+    <button type="submit" class="glow-btn text-sm px-3 py-2">
+      Search
+    </button>
+
+  </div>
+
+  <!-- Upload Prescription -->
+  <a
+    href="/ai/upload-prescription/"
+    style="
+      background:#f2d786;
+      color:black;
+      padding:10px 22px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+      white-space:nowrap;
+    "
+    onmouseover="this.style.background='#e0a800'"
+    onmouseout="this.style.background='#ffc107'"
+  >
+    📄 Upload Prescription
+  </a>
+
+</form>
+
+
+
+  <!-- 🧪 Medicine Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+    {% for med in medicines %}
+    <div class="glass-card">
+      
+      <h3 class="text-xl font-semibold text-gray-800 mb-1">{{ med.name }}</h3>
+      <p class="text-sm text-gray-600 mb-3">{{ med.description|truncatechars:100 }}</p>
+      <div class="text-green-600 font-bold text-lg mb-1">₹{{ med.price }}</div>
+      <p class="text-sm text-gray-500 mb-4">Stock: <span class="font-semibold">{{ med.stock }}</span></p>
+      <a href="{% url 'add_to_cart' med.id %}" class="glow-btn">🛒 Add to Cart</a>
+    </div>
+    {% empty %}
+    <div class="col-span-full text-center text-gray-600 text-lg">
+      No medicines found.
+    </div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>

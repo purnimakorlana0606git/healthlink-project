@@ -1,0 +1,185 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  /* Background gradient with subtle floating circles */
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Floating circles */
+  body::before, body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    animation: float 15s infinite ease-in-out alternate;
+  }
+
+  body::before {
+    width: 350px;
+    height: 350px;
+    background: #ff6a88;
+    top: -100px;
+    left: -100px;
+  }
+
+  body::after {
+    width: 300px;
+    height: 300px;
+    background: #ffc3a0;
+    bottom: -100px;
+    right: -80px;
+    animation-delay: 7.5s;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) translateX(0); }
+    100% { transform: translateY(30px) translateX(20px); }
+  }
+
+  /* Center container with glassmorphism effect */
+  .welcome-container {
+    max-width: 700px;
+    margin: 100px auto 60px auto;
+    padding: 60px 40px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #fff;
+    text-align: center;
+    animation: fadeInUp 1.2s ease forwards;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Gradient text title */
+  .welcome-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #05003b, #51a2ce);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 25px;
+    letter-spacing: 1.2px;
+  }
+
+  /* Subtitle */
+  .welcome-lead {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 45px;
+    color: #000423cc;
+    line-height: 1.6;
+  }
+
+  /* Buttons container */
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* Base button style */
+  .welcome-btn {
+    font-weight: 600;
+    font-size: 1.15rem;
+    padding: 14px 40px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.25);
+    user-select: none;
+    text-decoration: none;
+  }
+
+  /* Primary button with gradient */
+  .btn-primary.welcome-btn {
+    background: linear-gradient(45deg, #1609a0, #51a2ce);
+    color: #fff;
+    box-shadow: 0 6px 20px #51a2ce;
+  }
+
+  .btn-primary.welcome-btn:hover {
+    background-position: right center;
+    box-shadow: 0 8px 30px #0f6dba;
+    transform: scale(1.07);
+  }
+
+  /* Outline button with glow */
+  .btn-outline-primary.welcome-btn {
+    background: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+    box-shadow: 0 0 8px #ffc3a0aa;
+  }
+
+  .btn-outline-primary.welcome-btn:hover {
+     background: linear-gradient(45deg, #1609a0, #51a2ce);
+    color: #333;
+    box-shadow: 0 0 20px #51a2ce;
+    transform: scale(1.07);
+  }
+
+  /* Animation fadeInUp */
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 576px) {
+    .welcome-container {
+      margin: 60px 15px;
+      padding: 40px 25px;
+    }
+
+    .welcome-title {
+      font-size: 2.5rem;
+    }
+
+    .welcome-lead {
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+
+    .welcome-btn {
+      padding: 12px 30px;
+      font-size: 1rem;
+    }
+  }
+</style>
+
+
+<div class="container mt-5">
+  <div class="text-center welcome-container">
+    <h1 class="display-4 welcome-title">Welcome to VitaNex Portal</h1>
+    <p class="lead welcome-lead">Connect with doctors, book appointments, and purchase medicines online.</p>
+    <div class="mt-4">
+      <a href="{% url 'login' %}" class="btn btn-primary btn-lg mx-2 welcome-btn">Login</a>
+      <a href="{% url 'register' %}" class="btn btn-outline-primary btn-lg mx-2 welcome-btn">Sign Up</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

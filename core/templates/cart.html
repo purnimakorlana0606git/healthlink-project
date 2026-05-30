@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart | VitaNex</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+        <h1 class="text-2xl font-bold mb-4">Your Orders</h1>
+        <table class="min-w-full border text-sm">
+            <thead>
+                <tr class="bg-gray-100">
+                    <th class="border px-4 py-2">Medicine</th>
+                    <th class="border px-4 py-2">Quantity</th>
+                    <th class="border px-4 py-2">Ordered At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td class="border px-4 py-2">{{ order.medicine.name }}</td>
+                    <td class="border px-4 py-2">{{ order.quantity }}</td>
+                    <td class="border px-4 py-2">{{ order.ordered_at }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-center py-4">No Orders Yet</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

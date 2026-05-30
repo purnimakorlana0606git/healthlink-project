@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><title>Chat with {{ receiver.username }}</title></head>
+<body>
+    <h2>Chat with {{ receiver.username }}</h2>
+    <div style="border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: scroll;">
+        {% for msg in messages %}
+            <p><strong>{{ msg.sender.username }}:</strong> {{ msg.message }} <small>{{ msg.timestamp }}</small></p>
+        {% endfor %}
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="message" required placeholder="Type your message">
+        <button type="submit">Send</button>
+    </form>
+    <br>
+    <a href="{% url 'chat' %}">Back to User List</a>
+</body>
+</html>

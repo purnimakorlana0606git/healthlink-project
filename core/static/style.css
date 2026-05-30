@@ -1,0 +1,21 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: #f4f4f4;
+}
+.container {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+nav a {
+  margin-right: 15px;
+}
+.chat-box {
+  border: 1px solid #ccc;
+  padding: 10px;
+  height: 300px;
+  overflow-y: scroll;
+  background: #fff;
+  margin-bottom: 10px;
+}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<a href="{% url 'book_appointment' %}" class="btn btn-info btn-sm mb-3">Book Appointment</a>
+<a href="{% url 'chat' %}" class="btn btn-secondary btn-sm mb-3">Chat</a>
+<a href="{% url 'store' %}" class="btn btn-success btn-sm mb-3">Buy Medicine</a>
+<h5>Your Appointments:</h5>
+<ul class="list-group">
+    {% for appt in appointments %}
+    <li class="list-group-item">
+        {{ appt.date }} at {{ appt.time }} with {{ appt.doctor.user.username }} - {{ appt.symptoms }}
+    </li>
+    {% empty %}
+    <li class="list-group-item">No appointments yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
+

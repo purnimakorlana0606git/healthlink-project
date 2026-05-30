@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+
+<style>
+
+
+/* Container styling */
+.container1 {
+  max-width: 800px;
+  margin: 2rem auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+/* Heading */
+h2 {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* Accordion general */
+.accordion-item {
+  border: none;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+  background: #fff;
+}
+
+.accordion-item:hover {
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* Accordion header button */
+.accordion-button {
+  background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  padding: 1rem 1.5rem;
+  transition: background 0.3s ease;
+}
+
+.accordion-button.collapsed {
+  background: #4a69bd;
+  color: #ddd;
+}
+
+.accordion-button:hover {
+  background: #3457d5;
+  color: #fff;
+}
+
+/* Accordion body */
+.accordion-body {
+  background: #f9faff;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #444;
+}
+
+/* Shipping paragraph */
+.accordion-body p {
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+/* List group items */
+.list-group-item {
+  border: none;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: #2c3e50;
+  background: #e9efff;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.list-group-item:hover {
+  background: #d2dfff;
+}
+
+/* Price span */
+.list-group-item span {
+  font-weight: 700;
+  color: #1e2f97;
+}
+
+/* Cancel button */
+.btn-danger {
+  background-color: #ff4d4f;
+  border-color: #ff4d4f;
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 4px 8px rgba(255,77,79,0.3);
+  display: inline-block;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background-color: #e03e3f;
+  border-color: #e03e3f;
+  box-shadow: 0 6px 12px rgba(224,62,63,0.5);
+}
+
+/* Empty orders message */
+.text-muted {
+  font-style: italic;
+  color: #888;
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 1.1rem;
+}
+
+
+
+</style>
+
+
+
+<div class="container mt-4">
+  <div class="container1">
+  <h2>My Orders</h2>
+
+  {% if orders %}
+  <div class="accordion" id="ordersAccordion">
+    {% for order in orders %}
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ forloop.counter }}">
+          Order #{{ order.id }} — {{ order.status }} — {{ order.created_at|date:"Y-m-d H:i" }}
+        </button>
+      </h2>
+      <div id="collapse{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#ordersAccordion">
+        <div class="accordion-body">
+          <p><strong>Shipping:</strong> {{ order.shipping_address }}</p>
+          <ul class="list-group mb-3">
+            {% for it in order.items.all %}
+            <li class="list-group-item d-flex justify-content-between">
+              {{ it.medicine.name }} × {{ it.quantity }}
+              <span>₹{{ it.get_subtotal|floatformat:2 }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+
+          {% if order.status == 'Pending' %}
+            <a href="{% url 'delete_order' order.id %}" class="btn btn-danger">Cancel Order</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="text-muted">You have not placed any orders yet.</p>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

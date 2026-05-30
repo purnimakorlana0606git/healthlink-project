@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Appointments</h2>
+<ul>
+  {% for app in appointments %}
+    <li>{{ app.date }} at {{ app.time }} with Dr. {{ app.doctor.user.username }} ({{ app.doctor.specialization }})</li>
+  {% empty %}
+    <li>No appointments</li>
+  {% endfor %}
+</ul>
+{% endblock %}

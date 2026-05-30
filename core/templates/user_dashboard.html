@@ -1,0 +1,515 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+
+<style>
+/* === BODY BASE === */
+body {
+  background: #f9fafc; /* Very light soft blue-gray */
+  font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #374151; /* dark slate gray */
+  margin: 0;
+  padding: 0;
+}
+
+/* === DASHBOARD HEADER === */
+.dashboard-header {
+  background: linear-gradient(135deg, #354dd3 0%, #47add5 100%);
+  /* padding: 2.5rem 1rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(100, 116, 139, 0.1);
+  text-align: center;
+  margin-bottom: 3rem; */
+
+
+
+  color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 40px;
+    position: relative;
+
+}
+
+.dashboard-header h2 {
+  font-weight: 700;
+  font-size: 2.25rem;
+  color: #ffffff; /* Indigo-800 */
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+/* === CARD STYLE === */
+.card {
+  height: 200px;
+  background: #d8e9f1;
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 10px 25px rgba(156, 163, 175, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #e0e7ff; /* subtle light indigo border */
+  cursor: default;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(99, 102, 241, 0.25);
+  border-color: #6366f1; /* Indigo-500 */
+}
+
+/* === CARD HEADINGS === */
+.card h5 {
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: #4f46e5; /* Indigo-600 */
+  border-bottom: 2px solid #a5b4fc; /* Light Indigo */
+  padding-bottom: 0.4rem;
+  transition: border-color 0.3s ease;
+}
+
+.card:hover h5 {
+  border-color: #6366f1;
+}
+
+/* === CARD PARAGRAPHS === */
+.card p {
+  font-size: 1rem;
+  color: #6b7280; /* Gray-500 */
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+/* === BUTTON BASE STYLE === */
+.btn {
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 0.65rem 1.75rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.2);
+  border: none;
+  display: inline-block;
+  user-select: none;
+}
+
+/* === PRIMARY BUTTON === */
+.btn-primar {
+  background: #6366f1; /* Indigo-500 */
+  color: white;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+}
+
+.btn-primar:hover {
+  background: #4f46e5; /* Indigo-600 */
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.5);
+  transform: translateY(-3px);
+}
+
+/* === INFO BUTTON === */
+.btn-info {
+  background: #3b82f6; /* Blue-500 */
+  color: white;
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+}
+
+.btn-info:hover {
+  background: #2563eb; /* Blue-600 */
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.5);
+  transform: translateY(-3px);
+}
+
+/* === SUCCESS BUTTON === */
+.btn-success {
+  background: #10b981; /* Emerald-500 */
+  color: white;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+
+.btn-success:hover {
+  background: #059669; /* Emerald-600 */
+  box-shadow: 0 8px 22px rgba(5, 150, 105, 0.5);
+  transform: translateY(-3px);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .dashboard-header h2 {
+    font-size: 1.75rem;
+  }
+
+  .card {
+    padding: 1.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem 0;
+  }
+}
+
+
+
+</style>
+
+
+
+
+<div class="container mt-5">
+  <div class="dashboard-header">
+  <h2 class="text-center">Welcome, {{ request.user.username }}</h2></div>
+
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm p-3 mb-3">
+        <h5>Book Appointment</h5>
+        <p>Find a doctor and book an appointment easily.</p>
+        <a href="{% url 'book_appointment' %}" class="btn btn-primar">Book Now</a>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm p-3 mb-3">
+        <h5>Chat with Doctor</h5>
+        <p>Start a private conversation with a registered doctor.</p>
+        <a href="{% url 'chat' %}" class="btn btn-info">Chat Now</a>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow-sm p-3 mb-3">
+        <h5>Medicine Store</h5>
+        <p>Browse and purchase medicines directly from the platform.</p>
+        <a href="{% url 'store' %}" class="btn btn-success">Visit Store</a>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- 🤖 Floating Chatbot Button -->
+
+<button id="chatToggle">
+
+    💬
+
+</button>
+
+
+<!-- Chatbot Popup -->
+
+<div id="chatPopup">
+
+    <div id="chatHeader">
+
+        AI Healthcare Assistant
+
+        <span onclick="closeChat()" style="cursor:pointer;">
+            ✖
+        </span>
+
+    </div>
+
+    <div id="chatBody">
+
+        <div id="chatMessages"></div>
+
+        <input
+            type="text"
+            id="message"
+            placeholder="Ask something..."
+        >
+
+        <button onclick="sendMessage()">
+
+            Send
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<style>
+
+/* Floating Button */
+
+#chatToggle{
+
+    position:fixed;
+    bottom:20px;
+    right:20px;
+
+    width:60px;
+    height:60px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#0d6efd;
+    color:white;
+
+    font-size:24px;
+    cursor:pointer;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+
+    z-index:9999;
+}
+
+
+/* Popup */
+
+#chatPopup{
+
+    display:none;
+
+    position:fixed;
+
+    bottom:90px;
+    right:20px;
+
+    width:320px;
+
+    background:white;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.3);
+
+    z-index:9999;
+}
+
+
+/* Header */
+
+#chatHeader{
+
+    background:#0d6efd;
+
+    color:white;
+
+    padding:12px 15px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-weight:bold;
+}
+
+
+/* Body */
+
+#chatBody{
+
+    padding:15px;
+}
+
+
+/* Messages */
+
+#chatMessages{
+
+    height:220px;
+
+    overflow-y:auto;
+
+    margin-bottom:10px;
+
+    font-size:14px;
+}
+
+
+/* Input */
+
+#message{
+
+    width:100%;
+
+    padding:10px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    margin-bottom:10px;
+}
+
+
+/* Send Button */
+
+#chatBody button{
+
+    width:100%;
+
+    background:#198754;
+
+    color:white;
+
+    border:none;
+
+    padding:10px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+</style>
+
+
+
+<script>
+
+/* Open Chat */
+
+document.getElementById("chatToggle").onclick = function(){
+
+    document.getElementById("chatPopup").style.display = "block";
+
+}
+
+
+/* Close Chat */
+
+function closeChat(){
+
+    document.getElementById("chatPopup").style.display = "none";
+
+}
+
+
+/* Send Message */
+
+function sendMessage(){
+
+    let message = document.getElementById("message").value;
+
+    if(message.trim() === "") return;
+
+    let chatBox = document.getElementById("chatMessages");
+
+    /* User Message */
+
+    chatBox.innerHTML += `
+
+        <div style="margin-bottom:10px; text-align:right;">
+
+            <span style="
+                background:#0d6efd;
+                color:white;
+                padding:8px 12px;
+                border-radius:12px;
+                display:inline-block;
+            ">
+
+                ${message}
+
+            </span>
+
+        </div>
+
+    `;
+
+
+    fetch(`/ai/chatbot/?message=${message}`)
+
+    .then(response => response.json())
+
+    .then(data => {
+
+        /* AI Message */
+
+        chatBox.innerHTML += `
+
+            <div style="margin-bottom:10px;">
+
+                <span style="
+                    background:#f1f1f1;
+                    padding:8px 12px;
+                    border-radius:12px;
+                    display:inline-block;
+                ">
+
+                    ${data.reply}
+
+                </span>
+
+            </div>
+
+        `;
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+    });
+
+    document.getElementById("message").value = "";
+
+}
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+{% endblock %} 
+
+
+
+
+
+
+

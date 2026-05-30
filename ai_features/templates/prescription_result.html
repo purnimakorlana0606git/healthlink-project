@@ -1,0 +1,60 @@
+
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">Detected Medicines</h2>
+
+    {% if medicines %}
+
+        <div class="row">
+
+            {% for med in medicines %}
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h5>{{ med.name }}</h5>
+
+                        <p>{{ med.description }}</p>
+
+                        <p>
+                            <strong>₹{{ med.price }}</strong>
+                        </p>
+
+                        <a href="{% url 'add_to_cart' med.id %}"
+                           class="btn btn-success">
+
+                           Buy Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-danger">
+
+            No medicines found.
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

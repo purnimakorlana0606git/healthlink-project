@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .card {
+    max-width: 500px;
+    margin: 30px auto 60px auto;
+    padding: 60px 40px;
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: fadeInUp 1s ease-out;
+  }
+
+  .card:hover {
+    transform: scale(1.02);
+  }
+
+  .form-label {
+    font-weight: 600;
+    color: #5e35b1;
+  }
+
+  .form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    padding: 10px 15px;
+    transition: border 0.3s ease;
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: #7e57c2;
+    box-shadow: 0 0 8px rgba(126, 87, 194, 0.4);
+  }
+
+  .btn-success {
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-weight: bold;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .btn-success:hover {
+     background: linear-gradient(to right, #4cafb6, #103993);
+    transform: scale(1.02);
+  }
+
+  .text-center a {
+    color: #5e35b1;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .text-center a:hover {
+    text-decoration: underline;
+    color: #311b92;
+  }
+
+
+  
+  @media (max-width: 576px) {
+    .card {
+    margin: 60px 15px;
+      padding: 40px 25px;
+    }}
+</style>
+
+
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Register</h2>
+        <form method="POST">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="role" class="form-label">Register As</label>
+            <select name="role" class="form-select" required>
+              <option value="">-- Select Role --</option>
+              <option value="patient">User</option>
+              <option value="doctor">Doctor</option>
+
+
+              
+              
+
+            </select>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-success">Register</button>
+          </div>
+        </form>
+        <p class="mt-3 text-center">
+          Already have an account? <a href="{% url 'login' %}">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
